@@ -10,14 +10,17 @@ $baseUrl = $isLocal ? 'http://localhost/sametuzun' : 'https://sametuzun.com.tr';
 
 return [
     'site' => [
-        'title' => 'Samet Uzun | Web Geliştirici & Tasarım Meraklısı',
+        'title' => 'Samet Uzun — Full-Stack Web Geliştirici & Yazılım Uzmanı',
         'domain' => 'sametuzun.com.tr',
         'url' => $baseUrl,
-        'description' => 'Merhaba! Ben Samet Uzun. Kullanıcı dostu, hızlı ve modern web deneyimleri inşa eden Full-Stack web geliştiriciyim.',
+        'canonical' => 'https://sametuzun.com.tr',
+        'description' => 'Samet Uzun | PHP 8, MySQL, Tailwind CSS ve JavaScript ile hızlı, modern ve yüksek performanslı web uygulamaları geliştiren Full-Stack Web Geliştirici.',
+        'keywords' => 'Samet Uzun, Samet Uzun web, Samet Uzun yazılımcı, full stack developer, web geliştirici, php developer, tailwind css, frontend, backend, portfolio',
         'author' => 'Samet Uzun',
         'lang' => 'tr',
         'status_badge' => 'Yeni Fikirlere & Tanışmalara Açık',
         'location' => 'Bilecik / Eskişehir • Remote',
+        'google_verification' => '', // Gerekirse Search Console meta kodu buraya eklenebilir
     ],
 
     'profile' => [

@@ -12,22 +12,90 @@
     <meta name="theme-color" content="#faf9ff"/>
     <meta name="color-scheme" content="light"/>
     <meta name="description" content="<?= htmlspecialchars($config['site']['description']) ?>"/>
+    <meta name="keywords" content="<?= htmlspecialchars($config['site']['keywords'] ?? '') ?>"/>
     <meta name="author" content="<?= htmlspecialchars($config['site']['author']) ?>"/>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+    <link rel="canonical" href="<?= htmlspecialchars($config['site']['canonical'] ?? $config['site']['url']) ?>/"/>
+    <?php if (!empty($config['site']['google_verification'])): ?>
+    <meta name="google-site-verification" content="<?= htmlspecialchars($config['site']['google_verification']) ?>"/>
+    <?php endif; ?>
     <link rel="manifest" href="manifest.json"/>
 
     <!-- OpenGraph & Social Sharing Meta Tags -->
     <meta property="og:title" content="<?= htmlspecialchars($config['site']['title']) ?>"/>
     <meta property="og:description" content="<?= htmlspecialchars($config['site']['description']) ?>"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:url" content="<?= htmlspecialchars($config['site']['url']) ?>"/>
+    <meta property="og:url" content="<?= htmlspecialchars($config['site']['canonical'] ?? $config['site']['url']) ?>/"/>
     <meta property="og:image" content="<?= htmlspecialchars($config['site']['url']) ?>/screen.png"/>
     <meta property="og:site_name" content="<?= htmlspecialchars($config['profile']['brand']) ?>"/>
+    <meta property="og:locale" content="tr_TR"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="<?= htmlspecialchars($config['site']['title']) ?>"/>
     <meta name="twitter:description" content="<?= htmlspecialchars($config['site']['description']) ?>"/>
     <meta name="twitter:image" content="<?= htmlspecialchars($config['site']['url']) ?>/screen.png"/>
 
     <title><?= htmlspecialchars($config['site']['title']) ?></title>
+
+    <!-- Structured Data (JSON-LD) for Google Knowledge Graph & Entity SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "<?= htmlspecialchars($config['site']['canonical'] ?? $config['site']['url']) ?>/#person",
+          "name": "Samet Uzun",
+          "alternateName": ["sametuzun26", "Developer Samet Uzun"],
+          "url": "<?= htmlspecialchars($config['site']['canonical'] ?? $config['site']['url']) ?>/",
+          "image": "<?= htmlspecialchars($config['site']['url']) ?>/screen.png",
+          "jobTitle": "Full-Stack Web Geliştirici",
+          "description": "<?= htmlspecialchars($config['site']['description']) ?>",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bilecik / Eskişehir",
+            "addressCountry": "TR"
+          },
+          "alumniOf": [
+            {
+              "@type": "EducationalOrganization",
+              "name": "Manisa Celal Bayar Üniversitesi",
+              "department": "Bilgisayar Programcılığı"
+            },
+            {
+              "@type": "EducationalOrganization",
+              "name": "Anadolu Üniversitesi"
+            }
+          ],
+          "knowsAbout": [
+            "Full-Stack Web Development",
+            "PHP 8",
+            "MySQL / MariaDB",
+            "Tailwind CSS",
+            "JavaScript (ES6+)",
+            "REST API Integration",
+            "Google PageSpeed Optimization",
+            "Sanal POS (Iyzico / PayTR)"
+          ],
+          "sameAs": <?= json_encode(array_values(array_filter([
+              $config['contact']['github'] ?? '',
+              $config['contact']['instagram'] ?? '',
+              $config['contact']['linkedin'] ?? ''
+          ])), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
+        },
+        {
+          "@type": "WebSite",
+          "@id": "<?= htmlspecialchars($config['site']['canonical'] ?? $config['site']['url']) ?>/#website",
+          "url": "<?= htmlspecialchars($config['site']['canonical'] ?? $config['site']['url']) ?>/",
+          "name": "Samet Uzun | Full-Stack Web Geliştirici",
+          "description": "<?= htmlspecialchars($config['site']['description']) ?>",
+          "publisher": {
+            "@id": "<?= htmlspecialchars($config['site']['canonical'] ?? $config['site']['url']) ?>/#person"
+          },
+          "inLanguage": "tr"
+        }
+      ]
+    }
+    </script>
 
     <!-- Google Fonts: Instrument Sans (Gradia Original) + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
