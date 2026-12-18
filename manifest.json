@@ -1,18 +1,10 @@
 {
-  "name": "Samet Uzun | Full-Stack Web Developer",
+  "name": "Samet Uzun | PHP Backend Geliştirici",
   "short_name": "Samet Uzun",
-  "description": "Full-Stack Web Geliştirici & Modern Web Mimarisi Kişisel Portfolyo",
+  "description": "PHP 8, CodeIgniter 4, MySQL/MariaDB, Tailwind CSS ve PHPUnit ile canlı web platformları ve otomasyon sistemleri.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0a0e16",
-  "theme_color": "#0a0e16",
-  "orientation": "portrait-primary",
-  "icons": [
-    {
-      "src": "screen.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a5f",
+  "orientation": "portrait-primary"
 }
